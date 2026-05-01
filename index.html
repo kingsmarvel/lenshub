@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LensHub — Premium Camera & Drone Equipment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f8f8f6;
+      --bg-card: #ffffff;
+      --bg-section: #f2f2ef;
+      --line: #e8e8e4;
+      --text: #1a1a1a;
+      --muted: #888;
+      --light-text: #555;
+      --accent: #25D366;
+      --accent-dk: #1aab52;
+      --accent-bg: #edfaf3;
+      --font: 'Outfit', sans-serif;
+      --nav-h: 64px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: var(--font);
+      cursor: pointer;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      background: rgba(248, 248, 246, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-logo {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .nav-logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--light-text);
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .nav-links a:hover {
+      background: var(--bg-section);
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 8px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-dk);
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 6px;
+      border-radius: 6px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--text);
+      border-radius: 2px;
+      transition: transform 0.28s, opacity 0.28s;
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile drawer */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0;
+      right: 0;
+      z-index: 199;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 20px 20px;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--light-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .mobile-menu a:hover {
+      background: var(--bg-section);
+      color: var(--text);
+    }
+
+    .mobile-menu .mob-cta {
+      margin-top: 10px;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      font-weight: 500;
+      border-radius: 9px;
+      padding: 13px;
+    }
+
+    .mobile-menu .mob-cta:hover {
+      background: var(--accent-dk);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: calc(var(--nav-h) + 60px) 24px 70px;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid rgba(37, 211, 102, 0.25);
+      padding: 5px 13px;
+      border-radius: 100px;
+      margin-bottom: 22px;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4rem);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    .hero p {
+      font-size: 16px;
+      font-weight: 300;
+      color: var(--light-text);
+      max-width: 420px;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 13px 26px;
+      border-radius: 9px;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, transform 0.15s;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dk);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 14px;
+      font-weight: 400;
+      padding: 13px 26px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      border-color: #ccc;
+      background: var(--bg-section);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 40px;
+      padding-top: 32px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat-num {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .hero-visual {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .hero-ph {
+      background: var(--bg-section);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      aspect-ratio: 1/1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      color: #bbb;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero-ph:nth-child(1) {
+      margin-top: 28px;
+    }
+
+    .hero-ph:nth-child(2) {
+      margin-bottom: 28px;
+    }
+
+    /* ── CATEGORY BAR ── */
+    .cat-bar {
+      position: sticky;
+      top: var(--nav-h);
+      z-index: 100;
+      background: rgba(248, 248, 246, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .cat-bar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .cat-bar-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      flex-shrink: 0;
+      font-family: var(--font);
+      font-size: 13.5px;
+      font-weight: 400;
+      padding: 14px 20px;
+      border: none;
+      border-bottom: 2.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .cat-pill:hover {
+      color: var(--text);
+    }
+
+    .cat-pill.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── PRODUCTS ── */
+    .products-wrap {
+      padding: 56px 0 40px;
+    }
+
+    .product-section {
+      margin-bottom: 64px;
+    }
+
+    .prod-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .prod-header h2 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .prod-count {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+      background: var(--bg-section);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── CARD ── */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.07);
+      transform: translateY(-2px);
+    }
+
+    .card-img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: var(--bg-section);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .card-img span {
+      font-size: 10px;
+      color: #bbb;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .card-body {
+      padding: 16px;
+    }
+
+    .card-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+
+    .card-spec {
+      font-size: 12px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-price {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 7px;
+      border: none;
+      white-space: nowrap;
+      transition: background 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-wa:hover {
+      background: var(--accent-dk);
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how {
+      background: var(--bg-section);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 70px 0;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 44px;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+
+    .step {
+      padding: 0 32px 0 0;
+      border-right: 1px solid var(--line);
+      margin-right: 0;
+    }
+
+    .step:last-child {
+      border-right: none;
+      padding-right: 0;
+    }
+
+    .step-num {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: rgba(37, 211, 102, 0.18);
+      line-height: 1;
+      margin-bottom: 14px;
+    }
+
+    .step-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-bg);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .step h3 {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .step p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--light-text);
+      line-height: 1.65;
+    }
+
+    /* ── TRUST ── */
+    .trust {
+      padding: 70px 0;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 44px;
+    }
+
+    .trust-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 24px 22px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .trust-card:hover {
+      border-color: rgba(37, 211, 102, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    .trust-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--accent-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .trust-card h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .trust-card p {
+      font-size: 13px;
+      font-weight: 300;
+      color: var(--light-text);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #191919;
+      padding: 44px 0 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 32px;
+    }
+
+    .footer-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .footer-logo span {
+      color: var(--accent);
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      font-weight: 300;
+      color: #777;
+      line-height: 1.65;
+      max-width: 300px;
+    }
+
+    .footer-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 400;
+      color: #ccc;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-btn:hover {
+      border-color: rgba(37, 211, 102, 0.5);
+      color: var(--accent);
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.07);
+      margin-bottom: 20px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-copy {
+      font-size: 12px;
+      font-weight: 300;
+      color: #444;
+    }
+
+    /* ── FLOATING WA ── */
+    .wa-float {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 300;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 28px rgba(37, 211, 102, 0.55);
+    }
+
+    .wa-pulse {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      border: 2px solid rgba(37, 211, 102, 0.35);
+      animation: ring 2.5s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ring {
+      0% {
+        transform: scale(1);
+        opacity: 0.7;
+      }
+
+      100% {
+        transform: scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+      }
+
+      .step {
+        border-right: none;
+        padding-right: 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+
+      .hero {
+        grid-template-columns: 1FR;
+      }
+
+      .hero-visual {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 32px;
+      }
+
+      .hero-ph:nth-child(1) {
+        margin-top: 0;
+      }
+
+      .hero-ph:nth-child(2) {
+        margin-top: 0;
+      }
+
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-bottom: 50px;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+
+      .hero-stats {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .prod-header {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Lens<span>Hub</span></div>
+
+    <ul class="nav-links">
+      <li><a href="#cameras">Cameras</a></li>
+      <li><a href="#drones">Drones</a></li>
+      <li><a href="#gimbals">Gimbals</a></li>
+      <li><a href="#accessories">Accessories</a></li>
+      <li><a href="#how">How It Works</a></li>
+    </ul>
+
+    <a href="https://wa.me/2348000000000?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20your%20products."
+      target="_blank" class="nav-cta">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+        <path
+          d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+        <path
+          d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.42A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+      </svg>
+      WhatsApp Us
+    </a>
+
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU DRAWER -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#cameras" onclick="closeMobileMenu()">📷 Cameras</a>
+    <a href="#drones" onclick="closeMobileMenu()">🚁 Drones</a>
+    <a href="#gimbals" onclick="closeMobileMenu()">🎥 Gimbals</a>
+    <a href="#accessories" onclick="closeMobileMenu()">🎒 Accessories</a>
+    <a href="#how" onclick="closeMobileMenu()">ℹ️ How It Works</a>
+    <a href="https://wa.me/2348000000000?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20your%20products."
+      target="_blank" class="mob-cta" onclick="closeMobileMenu()">💬 Chat on WhatsApp</a>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div>
+      <div class="hero-tag">Internationally Sourced Gear</div>
+      <h1>Premium Camera<br />& <em>Drone</em><br />Equipment</h1>
+      <p>Affordable, tested gear sourced directly from international suppliers — cameras, drones, gimbals, and
+        accessories delivered to you.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          Browse Products
+        </a>
+        <a href="https://wa.me/2348000000000?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20your%20products."
+          target="_blank" class="btn-outline">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366">
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+            <path
+              d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.42A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+          </svg>
+          Chat With Us
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">200+</div>
+          <div class="stat-label">Products Available</div>
+        </div>
+        <div>
+          <div class="stat-num">48h</div>
+          <div class="stat-label">Response Time</div>
+        </div>
+        <div>
+          <div class="stat-num">100%</div>
+          <div class="stat-label">Tested Gear</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-ph" style="padding:0; overflow:hidden;">
+        <img src="images/Cameras.jpg" alt="Camera gear" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="hero-ph" style="padding:0; overflow:hidden;">
+        <img src="images/lenses.webp" alt="Camera gear" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="hero-ph" style="padding:0; overflow:hidden;">
+        <img src="images/gimbal.jpeg" alt="Camera gear" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+      <div class="hero-ph" style="padding:0; overflow:hidden;">
+        <img src="images/drone.jpeg" alt="Camera gear" style="width:100%;height:100%;object-fit:cover;" />
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORY BAR -->
+  <div class="cat-bar" id="products">
+    <div class="cat-bar-inner">
+      <button class="cat-pill active" data-target="cameras">📷 Cameras</button>
+      <button class="cat-pill" data-target="drones">🚁 Drones</button>
+      <button class="cat-pill" data-target="gimbals">🎥 Gimbals</button>
+      <button class="cat-pill" data-target="accessories">🎒 Accessories</button>
+    </div>
+  </div>
+
+  <!-- PRODUCT SECTIONS -->
+  <div class="products-wrap">
+    <div class="container">
+
+      <section class="product-section" id="cameras">
+        <div class="prod-header">
+          <h2>📷 Cameras</h2>
+          <span class="prod-count">6 items</span>
+        </div>
+        <div class="product-grid" id="cameras-grid"></div>
+      </section>
+
+      <section class="product-section" id="drones">
+        <div class="prod-header">
+          <h2>🚁 Drones</h2>
+          <span class="prod-count">4 items</span>
+        </div>
+        <div class="product-grid" id="drones-grid"></div>
+      </section>
+
+      <section class="product-section" id="gimbals">
+        <div class="prod-header">
+          <h2>🎥 Gimbals</h2>
+          <span class="prod-count">4 items</span>
+        </div>
+        <div class="product-grid" id="gimbals-grid"></div>
+      </section>
+
+      <section class="product-section" id="accessories">
+        <div class="prod-header">
+          <h2>🎒 Accessories</h2>
+          <span class="prod-count">6 items</span>
+        </div>
+        <div class="product-grid" id="accessories-grid"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-label">Simple Process</div>
+      <div class="section-title">How It Works</div>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <path d="M21 21l-4.35-4.35" />
+            </svg></div>
+          <h3>Browse Products</h3>
+          <p>Explore our curated range of cameras, drones, gimbals, and accessories at great prices.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path
+                d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.42A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+            </svg></div>
+          <h3>Click "Order on WhatsApp"</h3>
+          <p>Tap the green button on any product to open a pre-filled WhatsApp message instantly.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg></div>
+          <h3>Send Your Message</h3>
+          <p>Hit send — we receive your inquiry immediately and respond as fast as possible.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <polyline points="20 6 9 17 4 12" />
+            </svg></div>
+          <h3>Confirm & Receive</h3>
+          <p>We confirm availability, agree on payment, and arrange delivery straight to you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="trust">
+    <div class="container">
+      <div class="section-label">Why Choose Us</div>
+      <div class="section-title">Gear You Can Count On</div>
+      <div class="trust-grid">
+        <div class="trust-card">
+          <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            </svg></div>
+          <h3>Tested Equipment</h3>
+          <p>Every item is checked and verified before listing. No surprises, just quality gear.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <line x1="2" y1="12" x2="22" y2="12" />
+              <path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z" />
+            </svg></div>
+          <h3>Direct Import Deals</h3>
+          <p>We source internationally, cutting out middlemen so you get better prices on premium brands.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+            </svg></div>
+          <h3>Fast WhatsApp Response</h3>
+          <p>Reach us instantly on WhatsApp. Real-time answers from real people — no bots.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z" />
+              <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16" />
+            </svg></div>
+          <h3>Flexible Payment</h3>
+          <p>Multiple payment options available. We work with you to make the process smooth and easy.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <path d="M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h11a2 2 0 012 2v3" />
+              <rect x="9" y="11" width="14" height="10" rx="1" />
+            </svg></div>
+          <h3>Nationwide Delivery</h3>
+          <p>We ship to all states with reliable logistics partners. Your gear arrives safe and on time.</p>
+        </div>
+        <div class="trust-card">
+          <div class="trust-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#25D366"
+              stroke-width="2">
+              <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+            </svg></div>
+          <h3>Honest Advice</h3>
+          <p>Not sure what to buy? We'll guide you to the right gear for your budget and use case.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Lens<span>Hub</span></div>
+          <p class="footer-tagline">For inquiries and orders, contact us via WhatsApp — we're available and ready to
+            help you gear up.</p>
+        </div>
+        <div class="footer-btns">
+          <a href="https://wa.me/2348000000000?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20your%20products."
+            target="_blank" class="footer-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#25D366">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path
+                d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.42A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" />
+            </svg>
+            WhatsApp Us
+          </a>
+          <a href="https://instagram.com/lenzhub" target="_blank" class="footer-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            Instagram
+          </a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <span class="footer-copy">© 2025 LensHub. All rights reserved.</span>
+        <span class="footer-copy">Premium camera & drone equipment vendor.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WA BUTTON -->
+  <a href="https://wa.me/2348000000000?text=Hi%2C%20I%27d%20like%20to%20inquire%20about%20your%20products."
+    target="_blank" class="wa-float" title="Chat on WhatsApp">
+    <div class="wa-pulse"></div>
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+      <path
+        d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.42A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.96 7.96 0 01-4.076-1.116l-.292-.174-3.034.869.87-3.011-.19-.308A7.96 7.96 0 014 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z" />
+    </svg>
+  </a>
+
+  <script>
+    const WA_NUMBER = '2348000000000'; // ← Replace with your WhatsApp number
+
+    // ── Products ──
+    const products = {
+      cameras: [
+        { name: 'Sony Alpha A7 IV', spec: '33MP Full-Frame Mirrorless, 4K60, IBIS', price: '₦680,000', image: 'images/a7.jpg' },
+        { name: 'Canon EOS R6 Mark II', spec: '24.2MP Full-Frame, 4K120, Dual Pixel AF', price: '₦620,000', image: 'images/r6.jpeg' },
+        { name: 'Fujifilm X-T5', spec: '40MP APS-C, 6.2K Video, Film Simulations', price: '₦480,000', image: 'images/fuji.jpg' },
+        { name: 'Sony ZV-E10 II', spec: '26MP APS-C, 4K30, Vlog-Optimised', price: '₦220,000', image: 'images/zv.jpeg' },
+        { name: 'Nikon Z30', spec: '20.9MP APS-C, 4K UHD, No Viewfinder', price: '₦195,000', image: 'images/z30.jpeg' },
+        { name: 'Canon EOS M50 Mark II', spec: '24.1MP APS-C, 4K Crop, Dual Pixel AF', price: '₦175,000', image: 'images/m50.jpeg' },
+      ],
+      drones: [
+        { name: 'DJI Air 3', spec: '50MP Dual Camera, 4K60, 46-Min Flight', price: '₦640,000', image: 'images/dji air 3.png' },
+        { name: 'DJI Mini 4 Pro', spec: '50MP, 4K100, Under 249g, Omnidirectional', price: '₦420,000', image: 'images/dji mini4 pro.jpg' },
+        { name: 'DJI Avata 2', spec: 'FPV Drone, 4K60, 155° Wide, Immersive', price: '₦380,000', image: 'images/avata 2.jpg' },
+        { name: 'DJI Mini 3', spec: '12MP, 4K30, 38-Min Flight, Lightweight', price: '₦210,000', image: 'images/dji mini3.jpg' },
+      ],
+      gimbals: [
+        { name: 'DJI RS 3 Pro', spec: '4.5kg Payload, OLED Screen, LiDAR Focus', price: '₦165,000', image: 'images/dji rs 3 .jpg', imgStyle: 'object-fit:contain;background:white;' },
+        { name: 'DJI RS 3 Mini', spec: '2kg Payload, Compact, Auto-Axis Lock', price: '₦95,000', image: 'images/dji rs 3 mini.jpg', imgStyle: 'object-fit:contain;background:white;' },
+        { name: 'Zhiyun Crane M3 Pro', spec: '3-Axis, 3kg Payload, Built-in Fill Light', price: '₦110,000', image: 'images/zhiyun crane.jpeg', imgStyle: 'object-fit:contain;background:white;' },
+        { name: 'FeiyuTech SCORP Pro', spec: '4.6kg Payload, Sling Mode, Sport Follow', price: '₦88,000', image: 'images/feiyu scorp.jpeg', imgStyle: 'object-fit:contain;background:white;' },
+      ],
+      accessories: [
+        { name: 'Peak Design Camera Bag', spec: 'Everyday 20L, Weather-Resistant, Modular', price: '₦85,000', image: 'images/camera bag.jpg', imgStyle: 'object-fit:contain;background:white;' },
+        { name: 'Sony NP-FZ100 Battery', spec: 'Original OEM, 2280mAh, for A7/A9 Series', price: '₦18,500', image: 'images/battery.jpg', },
+        { name: 'SanDisk Extreme Pro 256GB', spec: 'UHS-I V30, 200MB/s Read, SDXC', price: '₦22,000', image: 'images/sd card.jpeg', imgStyle: 'object-fit:contain;background:white;' },
+        { name: 'K&F Carbon Tripod', spec: '1.7m Max Height, 10kg Load, Quick Release', price: '₦55,000', image: 'images/tripod.jpeg', },
+        { name: 'Sigma 35mm f/1.4 DG DN', spec: 'Art Lens, Sony E / L-Mount, Weather-Sealed', price: '₦175,000', image: 'images/lens.jpeg', imgStyle: 'object-fit:contain;background:white;' },
+        { name: 'Rode Wireless GO II', spec: 'Dual-Channel Wireless Mic, 200m Range', price: '₦95,000', image: 'images/mic.jpeg', },
+      ],
+    };
+
+    const icons = {
+      cameras: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+      drones: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>`,
+      gimbals: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="8"/><line x1="12" y1="16" x2="12" y2="22"/></svg>`,
+      accessories: `<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>`,
+    };
+
+    const waSVG = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.962-1.42A9.953 9.953 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>`;
+
+    // Render cards
+    function buildCard(p, cat) {
+      const msg = encodeURIComponent(`Hi, I want to order the ${p.name}. Is it available?`);
+      const imgStyle = p.imgStyle ? p.imgStyle : 'object-fit:cover;';
+      return `
+    <div class="card">
+      <div class="card-img" style="padding:0;">
+        <img src="${p.image}" alt="${p.name}" style="width:100%;height:100%;${imgStyle}" />
+      </div>
+      <div class="card-body">
+        <div class="card-name">${p.name}</div>
+        <div class="card-spec">${p.spec}</div>
+        <div class="card-footer">
+          <div class="card-price">${p.price}</div>
+          <a href="https://wa.me/${WA_NUMBER}?text=${msg}" target="_blank" class="btn-wa">${waSVG} Order</a>
+        </div>
+      </div>
+    </div>`;
+    }
+    Object.entries(products).forEach(([cat, items]) => {
+      const g = document.getElementById(`${cat}-grid`);
+      if (g) g.innerHTML = items.map(p => buildCard(p, cat)).join('');
+    });
+
+    // ── Category pill click → scroll to section ──
+    document.querySelectorAll('.cat-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const id = pill.dataset.target;
+        const target = document.getElementById(id);
+        if (!target) return;
+        // Account for sticky nav (64px) + sticky cat-bar (56px) + a little breathing room
+        const OFFSET = 64 + 56 + 12;
+        const top = target.getBoundingClientRect().top + window.scrollY - OFFSET;
+        window.scrollTo({ top, behavior: 'smooth' });
+      });
+    });
+
+    // Active pill on scroll
+    const sectionIds = ['cameras', 'drones', 'gimbals', 'accessories'];
+    const pills = Array.from(document.querySelectorAll('.cat-pill'));
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          pills.forEach(p => p.classList.remove('active'));
+          const idx = sectionIds.indexOf(e.target.id);
+          if (idx > -1) pills[idx].classList.add('active');
+        }
+      });
+    }, { rootMargin: '-130px 0px -50% 0px', threshold: 0 });
+
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) io.observe(el);
+    });
+
+    // ── Hamburger ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isOpen = !mobileMenu.classList.contains('open');
+      mobileMenu.classList.toggle('open', isOpen);
+      hamburger.classList.toggle('open', isOpen);
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+    }
+
+    // Close on outside click
+    document.addEventListener('click', (e) => {
+      if (!hamburger.contains(e.target) && !mobileMenu.contains(e.target)) {
+        closeMobileMenu();
+      }
+    });
+  </script>
+</body>
+
+</html>
